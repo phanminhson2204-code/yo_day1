@@ -12,4 +12,13 @@ public interface CourseService {
     Optional<Course> findById(Long id);
 
     Course save(Course course);
+<<<<<<< HEAD
+=======
+
+
+
+    Course updateCourse(Long id, Course courseDetails);
+
+    void deleteCourse(Long id);
+>>>>>>> 1465a58 (Bai Tap Ve Nha)
 }

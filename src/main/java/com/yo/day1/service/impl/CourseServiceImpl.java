@@ -25,4 +25,30 @@ public class CourseServiceImpl implements CourseService {
     public Course save(Course course){
         return courseRepository.save(course);
     }
+<<<<<<< HEAD
+=======
+
+    @Override
+    public Course updateCourse(Long id, Course courseDetails) {
+
+        Course existingCourse = courseRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Course not found with id: " + id));
+
+        existingCourse.setName(courseDetails.getName());
+        existingCourse.setCourseCode(courseDetails.getCourseCode());
+        existingCourse.setDescriptionl(courseDetails.getDescriptionl());
+        existingCourse.setTuitionFee(courseDetails.getTuitionFee());
+        existingCourse.setTotalSessions(courseDetails.getTotalSessions());
+        existingCourse.setIsActive(courseDetails.getIsActive());
+
+        return courseRepository.save(existingCourse);
+    }
+
+    @Override
+    public void deleteCourse(Long id) {
+        Course existingCourse = courseRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Course not found with id: " + id));
+        courseRepository.delete(existingCourse);
+    }
+>>>>>>> 1465a58 (Bai Tap Ve Nha)
 }

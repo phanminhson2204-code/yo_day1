@@ -34,4 +34,21 @@ public class CourseController {
     public ResponseEntity<ApiResponse<Course>> create(@RequestBody Course course){
         return ResponseEntity.ok(ApiResponse.success(courseService.save(course)));
     }
+<<<<<<< HEAD
+=======
+
+    // update
+    @PutMapping("/{id}")
+    public ResponseEntity<ApiResponse<Course>> updateCourse(@PathVariable("id") Long id, @RequestBody Course courseDetails) {
+        Course updatedCourse = courseService.updateCourse(id, courseDetails);
+        return ResponseEntity.ok(ApiResponse.success(updatedCourse));
+    }
+
+    // delete
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<String>> deleteCourse(@PathVariable("id") Long id) {
+        courseService.deleteCourse(id);
+        return ResponseEntity.ok(ApiResponse.success("Course deleted successfully"));
+    }
+>>>>>>> 1465a58 (Bai Tap Ve Nha)
 }
