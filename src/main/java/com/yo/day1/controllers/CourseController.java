@@ -3,7 +3,7 @@ package com.yo.day1.controllers;
 import com.yo.day1.common.ApiResponse;
 import com.yo.day1.domain.entity.Course;
 import com.yo.day1.service.CourseService;
-import jakarta.websocket.server.PathParam;
+import org.springframework.web.bind.annotation.PathVariable;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +23,7 @@ public class CourseController {
     }
 
     @GetMapping("{id}")
-    public ResponseEntity<ApiResponse<Course>> getCourseById(@PathParam("id") Long id) {
+    public ResponseEntity<ApiResponse<Course>> getCourseById(@PathVariable("id") Long id) {
 
         return courseService.findById(id).map(value ->
                 ResponseEntity.ok(ApiResponse.success(value)))

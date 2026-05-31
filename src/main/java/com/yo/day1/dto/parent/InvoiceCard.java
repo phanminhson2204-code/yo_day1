@@ -1,10 +1,14 @@
 package com.yo.day1.dto.parent;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 
 @Data
+@NoArgsConstructor  // Tạo constructor trống không tham số
+@AllArgsConstructor
 public class InvoiceCard {
         private Long id;
         private String invoiceCode;

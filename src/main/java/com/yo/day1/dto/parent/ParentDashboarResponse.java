@@ -1,10 +1,14 @@
 package com.yo.day1.dto.parent;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.List;
 
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class ParentDashboarResponse {
     private Long parentId;
     private String parentName;

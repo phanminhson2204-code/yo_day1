@@ -1,10 +1,14 @@
 package com.yo.day1.dto.parent;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
 @Data
+@NoArgsConstructor  // Tạo constructor trống không tham số
+@AllArgsConstructor
 public class NotificationCard {
     public Long id;
     public String type;

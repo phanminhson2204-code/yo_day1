@@ -41,7 +41,7 @@ public class StudentsController {
 
     @PutMapping(value = "/{id}")
     ResponseEntity<StudentResponse> update(
-            @PathVariable Long id, StudentUpsertRequest req
+            @PathVariable Long id, @Valid @RequestBody StudentUpsertRequest req
     ) {
         return ResponseEntity.ok(studentService.update(id, req));
     }
